@@ -1,7 +1,7 @@
 # 👋 Hi, I'm 近藤悠太 (Kondo Yuta)
 
 **Edge AI / Embedded / IoT Engineer**  
-**センサー取得からエッジ推論、通信、可視化まで一気通貫で実装するエンジニアです。**
+**センサー取得からエッジ推論、通信、可視化、そして自律エージェントによる意思決定まで一気通貫で実装するエンジニアです。**
 
 「仕組みで現場を変える」をテーマに、  
 **現場で実際に使えるシステム**を設計から実装まで開発しています。
@@ -14,8 +14,8 @@
 - **Embedded systems** with sensors, BLE, microcontrollers, and on-device inference
 - **Communication-aware architectures** that send only the data that truly matters
 - **End-to-end implementations** from device-side processing to API and dashboard
+- **LLM multi-agent systems** that turn raw field data into risk assessments, work orders, and reports
 - **Security tooling** for AI-generated code review and vulnerability detection
-- **LLM multi-agent systems** for real-world planning and evaluation tasks
 
 ---
 
@@ -24,6 +24,7 @@
 - 課題を構造化し、**仕組みとして解決できる**
 - ハード × ソフトを横断し、**実装までやり切れる**
 - 「動く」だけでなく、**現場で使える形まで設計できる**
+- AIに任せきりにせず、**人が承認・判断できる形（Human-in-the-loop）まで設計できる**
 
 ---
 
@@ -43,10 +44,16 @@
 - microSD logging
 - リアルタイムデータ取得・保存設計
 
+### LLM / Agentic AI
+- **Azure OpenAI** / **Semantic Kernel**
+- **Multi-agent pipelines**（Planner / Generator / Evaluator など）
+- **RAG**（Azure AI Search）
+- **Human-in-the-loop / 承認・監査ワークフロー**
+
 ### Backend / Cloud
 - **Python** / **Node.js** / **TypeScript**
-- **Java 21** / **Spring Boot** / **Spring Security**
-- **AWS SAM**
+- **FastAPI** / **Java 21** / **Spring Boot** / **Spring Security**
+- **AWS SAM** / **Azure Container Apps**
 - API設計 / イベント駆動アーキテクチャ
 
 ### Security & Tooling
@@ -63,6 +70,20 @@
 ---
 
 ## 📌 Research Projects
+
+### ⭐ [EdgeOps-Command-Agent](https://github.com/YUTAKONDO1205/EdgeOps-Command-Agent)
+**点検データを「意思決定」まで変換するマルチエージェント基盤（Azure）**
+
+- センサ値・写真・保全ログを入力に、**8つのエージェント**が連携
+  （データ検証 → 信号解析 → 画像点検 → マニュアルRAG → 根本原因分析 → アクション計画 → What-if試算 → ガバナンス承認）
+- リスク評価・作業指示・管理レポートを自動生成
+- FastAPI + Semantic Kernel + Azure OpenAI、Azure AI Search / Cosmos DB / Container Apps
+- **Human-in-the-loop**：作業指示・レポートは必ず人の承認を通す（AIは助言、決定は人）
+- 20シナリオ × 4深刻度を 108項目のポリシーチェックで検証（100% pass）
+
+**→ 異常を「検知」して終わりにせず、「次に何をすべきか」まで届ける**
+
+---
 
 ### [pdm_edge](https://github.com/YUTAKONDO1205/pdm_edge)
 **Spresense × 加速度 / 音響センサによるエッジ異常検知システム**
@@ -81,8 +102,8 @@
 
 - Spresenseベースの点検支援システム
 - カメラ / IMU / microSD / BLE を統合
+- TensorFlow Lite Micro によるひび割れ分類（MobileNetV2ベース）
 - 損傷検出時のみ「画像 + 位置 + 確信度」を扱う省通信設計
-- 軽量なエッジ処理で現場点検を支援
 
 **→ 必要な情報だけを送ることで、通信制約下でも使える設計を追求**
 
@@ -92,9 +113,9 @@
 **異常検知結果をイベントとして扱うサーバーレスAPI**
 
 - 画像アップロード・異常検知・Grad-CAM説明・イベント保存・ダッシュボード可視化を一体化
+- MobileNetV2転移学習による推論
 - local / AWS の両モードで同じ操作感を保つ構成
-- NEW / CHECKING / RESOLVED の運用ステータス設計
-- AWS SAMベースで構築
+- NEW / CHECKING / RESOLVED の運用ステータス設計（AWS SAMベース）
 
 **→ 現場データを、リアルタイムに価値へ変換する仕組み**
 
@@ -105,8 +126,8 @@
 
 - CO2濃度と位置情報を交互に送信
 - CLIP Viewer Lite API からMATLABで取得
-- Webダッシュボードまで含めて可視化
-- 通信・解析・表示まで一連で構築
+- Webダッシュボードまで含めて可視化（都市部 ≈800ppm と郊外の差を実測）
+- Sensing Solution Hackathon 2024 制作
 
 **→ センサデータを"見える価値"に変えるIoTシステム**
 
@@ -118,10 +139,22 @@
 **AI生成コード向けセキュリティ診断基盤**
 
 - 開発中（VS Code）・閲覧中（Chrome）・マージ前（GitHub Actions / CLI）の3段階で同一解析コアを使用
-- AIが書いたコードの典型的な脆弱性を検出
-- SARIF形式で出力、GitHub Marketplace にも公開
+- 8言語47ルール、SARIF形式で出力（GitHub Code Scanning連携）
+- PR差分のみをスキャンし、新規追加された危険行だけを指摘
+- **SES2026論文向けに評価**された研究背景つき
 
 **→ AI時代のコード品質を、開発フロー全体でガードする**
+
+---
+
+### [zumen_llm_docker](https://github.com/YUTAKONDO1205/zumen_llm_docker) — LLM × 図面
+**図面解析タスクをLLMで半自動化する実験基盤**
+
+- 図面画像から要約・所見・注意点・次アクションを生成
+- FastAPI + htmx、SQLiteでプロンプトのバージョン管理
+- mock / openai互換 のプロバイダ切替（Docker / Dev Container）
+
+**→ LLMを実務の図面ワークフローに組み込む検証環境**
 
 ---
 
@@ -141,7 +174,7 @@
 
 - Java 21 / Spring Boot / Spring Security
 - 商品マスタ、入出庫履歴、注文ヘッダと明細、ユーザー認証を分離した正規化設計
-- JOIN・GROUP BY を中心とした集計SQL
+- JOIN・GROUP BY を中心とした集計SQL（在庫は履歴のLEFT JOINで動的算出）
 - JUnit 5 によるテスト
 
 **→ 実務水準の設計と実装力を示す業務システムミニプロジェクト**
@@ -151,7 +184,7 @@
 ### [my-portfolio](https://github.com/YUTAKONDO1205/my-portfolio)
 **自分の技術領域と開発テーマを整理したポートフォリオサイト**
 
-- Next.js + TypeScript
+- Next.js 16 / React 19 / TypeScript / Tailwind CSS 4
 - 研究 / 開発テーマの整理と可視化
 - GitHubプロフィールとの接続を意識した設計
 
@@ -161,6 +194,7 @@
 
 - エッジAIによる**異常検知・損傷検出**
 - 通信制約を前提にした**省通信データ設計**
+- 点検データを**意思決定（作業指示・レポート）まで変換するマルチエージェントAI**
 - センサ / 推論 / 通信 / API / 可視化をつなぐ**実運用志向のシステム開発**
 - AI生成コードの**品質・安全性の担保**
 
@@ -174,8 +208,8 @@ It is about designing systems that can actually be used in the real world.
 だからこそ私は、  
 **「どう動くか」だけでなく、「どう使われるか」まで設計すること**を大切にしています。
 
-センサ取得、エッジ推論、通信、API、可視化までを横断し、  
-**必要な情報だけを送る省通信設計**と**運用へつなげるイベント設計**を、  
+センサ取得、エッジ推論、通信、API、可視化、そして自律エージェントによる意思決定までを横断し、  
+**必要な情報だけを送る省通信設計**と**人が承認・判断できる運用設計**を、  
 ひとつの体験として組み立てています。
 
 ---
