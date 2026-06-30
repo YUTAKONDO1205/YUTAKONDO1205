@@ -97,7 +97,7 @@
 
 ---
 
-### [DroneInspector](https://github.com/YUTAKONDO1205/DroneInspector)
+### ⭐ [DroneInspector](https://github.com/YUTAKONDO1205/DroneInspector)
 **狭小空間インフラ点検向けのエッジAIドローン研究**
 
 - Spresenseベースの点検支援システム
@@ -121,7 +121,7 @@
 
 ---
 
-### [Eltres_CO2_Mapping](https://github.com/YUTAKONDO1205/Eltres_CO2_Mapping)
+### ⭐ [Eltres_CO2_Mapping](https://github.com/YUTAKONDO1205/Eltres_CO2_Mapping)
 **Spresense + ELTRESによるCO2濃度マッピングシステム**
 
 - CO2濃度と位置情報を交互に送信
