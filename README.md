@@ -139,7 +139,7 @@
 **AI生成コード向けセキュリティ診断基盤**
 
 - 開発中（VS Code）・閲覧中（Chrome）・マージ前（GitHub Actions / CLI）の3段階で同一解析コアを使用
-- 8言語47ルール、SARIF形式で出力（GitHub Code Scanning連携）
+- 11言語85ルール（単一ファイル74 + ファイル横断11）、SARIF形式で出力（GitHub Code Scanning連携）
 - PR差分のみをスキャンし、新規追加された危険行だけを指摘
 - **SES2026論文向けに評価**された研究背景つき
 
