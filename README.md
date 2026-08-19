@@ -59,7 +59,9 @@
 ### Security & Tooling
 - **SARIF** / Static Analysis
 - VS Code Extension / Chrome Extension
+- **MCP（Model Context Protocol）サーバ**
 - GitHub Actions CI/CD
+- Astro / Cloudflare Workers
 
 ### Frontend / Visualization
 - **Next.js** / **React**
@@ -100,12 +102,13 @@
 ### ⭐ [DroneInspector](https://github.com/YUTAKONDO1205/DroneInspector)
 **狭小空間インフラ点検向けのエッジAIドローン研究**
 
-- Spresenseベースの点検支援システム
-- カメラ / IMU / microSD / BLE を統合
-- TensorFlow Lite Micro によるひび割れ分類（MobileNetV2ベース）
-- 損傷検出時のみ「画像 + 位置 + 確信度」を扱う省通信設計
+- 撮像 → 画質ゲート → 分類 → 証跡コミット → **5状態の監督制御**を Spresense 上で一本化
+- 使えないフレームを黙って通さない設計（再撮像は N_max=2 で飽和、安全停止はラッチして解除コマンド待ち）
+- 索引を保存しない証跡ストア — 走査による再構築が 40/40 試行で完全回復、実ケーブル抜き 18/18 で整合
+- 6層の入れ替え比較（E1–E6）で、6つのうち**5つが直感と違う挙動**を示すことを実測
+- 測定・解析の一次資料を [research/](https://github.com/YUTAKONDO1205/DroneInspector/tree/main/research) に公開（STPA + FMEA / Simulink・Stateflow / 飛行SIL / 外部画像検証）。未測定項目と台上条件という限界も明記
 
-**→ 必要な情報だけを送ることで、通信制約下でも使える設計を追求**
+**→ 「検出できたか」だけでなく「その判定を信じてよいか」まで設計する**
 
 ---
 
@@ -136,12 +139,15 @@
 ## 🛠 Selected Works
 
 ### [VibeGuard](https://github.com/YUTAKONDO1205/VibeGuard) — Security Tooling
-**AI生成コード向けセキュリティ診断基盤**
+**AI生成コード向けセキュリティ診断基盤** — [公式サイト](https://vibeguard-site.kondo-yuta-02.workers.dev)
 
 - 開発中（VS Code）・閲覧中（Chrome）・マージ前（GitHub Actions / CLI）の3段階で同一解析コアを使用
 - 11言語85ルール（単一ファイル74 + ファイル横断11）、SARIF形式で出力（GitHub Code Scanning連携）
+- 決定論的な**自動修正7件** — うち「読まずに適用してよい」と宣言できるのは1件だけ。残りは needs-review として明示し、直す判断は人に残す
+- **MCPサーバ** — AIエージェントがファイルを書く「前」に同じエンジンへ問い合わせ、ALLOWED / REFUSED を返す
 - PR差分のみをスキャンし、新規追加された危険行だけを指摘
-- **SES2026論文向けに評価**された研究背景つき
+- 公式サイトのルール数・バージョン・検出例は、すべてリポジトリから自動生成（手で書いた数値はサイト上に1つも無い）
+- **SES2026 / CSS2026 に向けて評価を進行中**
 
 **→ AI時代のコード品質を、開発フロー全体でガードする**
 
@@ -164,6 +170,7 @@
 - 海外旅行を「2枚の片道航空券」として検索するプレミアムプランナー
 - Codex の Planner / Generator / Evaluator マルチエージェントハーネスをローカルで運用
 - Next.js + TypeScript + Skyscanner API
+- `specs/spec.json` を唯一の正とし、Sprint 10（多地域コリドーの現実性）まで進行
 
 **→ LLMエージェントを、実際に使える旅行体験へつなぐ**
 
@@ -218,4 +225,5 @@ It is about designing systems that can actually be used in the real world.
 
 - GitHub: https://github.com/YUTAKONDO1205
 - Portfolio: https://kondo-yuta-my-portfolio.vercel.app/
-- LinkedIn: https://www.linkedin.com/in/kondo-yuta-985430317
+- VibeGuard: https://vibeguard-site.kondo-yuta-02.workers.dev
+- 
