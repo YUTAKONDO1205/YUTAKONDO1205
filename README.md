@@ -218,5 +218,4 @@ It is about designing systems that can actually be used in the real world.
 
 - GitHub: https://github.com/YUTAKONDO1205
 - Portfolio: https://kondo-yuta-my-portfolio.vercel.app/
-- Elchika: https://elchika.com/user/kd_yuta/?page=0
 - LinkedIn: https://www.linkedin.com/in/kondo-yuta-985430317
